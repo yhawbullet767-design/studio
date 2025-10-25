@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from 'react';
 import useSensorData from "@/hooks/use-sensor-data";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Droplets, Leaf, Thermometer } from "lucide-react";
@@ -12,6 +13,14 @@ import DataTable from "@/components/dashboard/data-table";
 export default function Home() {
   const { data, chartData, latestReading, isConnected, isLoading, connect } = useSensorData();
 
+  useEffect(() => {
+    // Automatically connect on component mount
+    if (!isConnected && !isLoading) {
+      connect("bull-project-4a2ee");
+    }
+  }, [connect, isConnected, isLoading]);
+
+
   return (
     <main className="min-h-screen bg-background text-foreground">
       <div className="border-b">
@@ -23,8 +32,8 @@ export default function Home() {
       <div className="flex flex-col gap-8 p-4 md:p-8">
         <FirebaseConnect
           isConnected={isConnected}
-          connect={connect}
           isLoading={isLoading}
+          projectId="bull-project-4a2ee"
         />
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
